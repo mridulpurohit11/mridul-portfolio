@@ -1,0 +1,125 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id       String @id @default(cuid())
+  email    String @unique
+  password String
+}
+
+model Project {
+  id             String   @id @default(cuid())
+  title          String
+  description    String
+  techStack      String[]
+  status         String
+  liveUrl        String?
+  githubUrl      String?
+  demoEmbedUrl   String?
+  coverImage     String?
+  order          Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Testimonial {
+  id        String   @id @default(cuid())
+  name      String
+  role      String?
+  message   String
+  approved  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Inquiry {
+  id              String   @id @default(cuid())
+  clientName      String
+  contact         String
+  projectType     String
+  budgetRange     String
+  timeline        String
+  requirementText String
+  status          String   @default("new")
+  createdAt       DateTime @default(now())
+}
+
+model GuestbookEntry {
+  id        String   @id @default(cuid())
+  name      String
+  message   String
+  approved  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model BlogPost {
+  id          String    @id @default(cuid())
+  title       String
+  slug        String    @unique
+  content     String
+  coverImage  String?
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+}
+
+model ResearchPost {
+  id          String    @id @default(cuid())
+  title       String
+  slug        String    @unique
+  content     String
+  tags        String[]
+  mediaUrl    String?
+  mediaType   String?
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+}
+
+model ChatLog {
+  id              String   @id @default(cuid())
+  visitorQuestion String
+  aiResponse      String
+  createdAt       DateTime @default(now())
+}
+
+model SiteConfig {
+  id             String @id @default("main")
+  githubUrl      String @default("https://github.com/mridulpurohit11")
+  linkedinUrl    String @default("https://www.linkedin.com/in/mridul-purohit-77488435a")
+  whatsappNumber String @default("919760679884")
+  contactEmail   String @default("mridulpurohit89@gmail.com")
+  aboutText1     String @default("I am a full-stack developer and student at Graphic Era Hill University, Dehradun. I build fast, thoughtful web products end to end from database design to interface polish and I care about the details that make software feel considered rather than assembled.")
+  aboutText2     String @default("Currently building Project LOOP, a SaaS feedback intelligence platform, alongside freelance work and ongoing research into AI-assisted development.")
+}
+
+model Skill {
+  id    String @id @default(cuid())
+  label String
+  color String @default("cyan")
+  value String
+  order Int    @default(0)
+}
+
+model Education {
+  id          String  @id @default(cuid())
+  title       String
+  institution String
+  type        String  @default("education")
+  startDate   String?
+  endDate     String?
+  description String?
+  order       Int     @default(0)
+}
+
+model Certificate {
+  id       String @id @default(cuid())
+  title    String
+  issuer   String?
+  fileUrl  String
+  fileType String @default("image")
+  order    Int    @default(0)
+}
