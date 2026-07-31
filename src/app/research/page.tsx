@@ -10,7 +10,14 @@ export default async function ResearchPage() {
   return (
     <main className="min-h-screen bg-black text-white px-6 py-24 max-w-3xl mx-auto">
       <div className="relative rounded-xl overflow-hidden border border-green-500/20 h-48 mb-10">
-       <CodeVideo className="w-full h-full" />
+<div className="relative rounded-xl overflow-hidden border border-green-500/20 h-48 mb-10">
+        <img
+          src="https://images.stockcake.com/public/e/2/b/e2bf00a4-3b3b-44b0-b43e-ba34777bf730_medium/neon-coding-matrix-stockcake.jpg"
+          alt="Holographic glowing code display"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0" style={{ background: "rgba(0,0,0,0.25)" }}></div>
+      </div>
         <div className="absolute inset-0" style={{ background: "rgba(0,0,0,0.25)" }}></div>
       </div>
       <h1 className="text-3xl font-bold mb-2">Research &amp; Thoughts</h1>
