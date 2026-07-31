@@ -1,6 +1,6 @@
 export const translations = {
   en: {
-    navAbout: "About Me",
+     navAbout: "Achievements",
     navProjects: "Projects",
     navResearch: "Research",
     navContact: "Contact Us",
@@ -27,7 +27,7 @@ export const translations = {
     ],
   },
   hi: {
-    navAbout: "मेरे बारे में",
+    navAbout: "उपलब्धियां",
     navProjects: "प्रोजेक्ट्स",
     navResearch: "रिसर्च",
     navContact: "संपर्क करें",
