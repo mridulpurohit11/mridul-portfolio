@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+export const dynamic = "force-dynamic";
 import HeroSection from "@/components/HeroSection";
 import InquiryForm from "@/components/InquiryForm";
 import Reveal from "@/components/Reveal";

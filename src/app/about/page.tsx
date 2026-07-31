@@ -1,3 +1,4 @@
+export const dynamic = "force-dynamic";
 import { prisma } from "@/lib/prisma";
 import Reveal from "@/components/Reveal";
 import GlitchHeading from "@/components/GlitchHeading";
